@@ -5,6 +5,7 @@
 - Scoped OAuth to the Page, basic profile/media, and Business Discovery permissions used by the app.
 - Configured public policy URLs in the Meta app.
 - Enabled the four required Meta permissions and created a user-token Facebook Login for Business configuration; OAuth now uses its configuration ID.
+- Verified the configured OAuth start URL and state-cookie protections in a local Wrangler runtime.
 - Verified local Worker routing and documented its free deployment steps.
 - Renamed the application and repository directory to OpenScope.
 - Added and verified public privacy, terms, and data deletion pages for Meta configuration.
