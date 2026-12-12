@@ -46,13 +46,22 @@ No Instagram login or API key is needed for demo or archive analysis. The option
 3. Start the FastAPI server and choose **Connect professional account**. Meta handles the login and returns authorization to the server. Tokens stay in server memory for at most one hour; server restarts require reconnection.
 4. **My analytics** reads the latest 25 media items returned by Meta and computes sampled interactions/engagement. Username search uses Business Discovery and returns limited public metadata for eligible Professional accounts. Verification, availability, personal-account lookup, and third-party histories remain unavailable.
 
-The flow is implemented and tested with synthetic provider responses; no real Meta account or app credentials were supplied, so live Meta calls and app review are unverified. `META_REDIRECT_URI` must match the configured server origin and be HTTPS for public deployment.
+The flow is implemented and tested with synthetic provider responses. The Meta app exists, but live calls, account authorization, and app review remain unverified. `META_REDIRECT_URI` must match the configured server origin and be HTTPS for public deployment.
 
 ## Deployment
 
-GitHub Pages or Cloudflare Pages can host the static demo and browser-side archive analysis for free. The OAuth and live Graph API routes need a server. The included `render.yaml` describes a single-instance paid Render Starter service (currently $7/month) for the full app; it disables the unauthenticated server-upload route while preserving browser-local import. Meta credentials must be entered as secret environment variables at the host. A public backend deployment still requires a Meta app, approved permissions, configured callback URL, and security review.
+The [public GitHub Pages site](https://alwadey711.github.io/OpenScope/) hosts the fictional demo and browser-side archive analysis at no server cost. GitHub Pages cannot execute OAuth or Graph API calls. The repository also contains a Cloudflare Worker (`worker/index.js`) that serves the same frontend and implements live API routes with short-lived OAuth state and session data in Workers KV. This Worker passed local tests and a Wrangler dry-run, but is **not yet publicly deployed or validated with Meta**.
 
-Recommended public demo: GitHub Pages for the simplest no-cost static hosting, or Cloudflare Pages if a custom domain/CDN workflow is preferred. GitHub Pages cannot run Python. Cloudflare Python Workers now support FastAPI, but this app's in-memory OAuth sessions need durable state before moving to Workers. Render Free sleeps after inactivity and loses in-memory sessions, so it is unsuitable for a reliable live login. Official docs: [GitHub Pages workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) · [Cloudflare Python FastAPI](https://developers.cloudflare.com/workers/languages/python/packages/fastapi/) · [Render pricing](https://render.com/pricing) · [Render Free limits](https://render.com/docs/free).
+The Worker uses the free Workers and KV tiers within their limits. A paid Render blueprint remains available for the Python backend but is not required for the Worker path and has not been purchased. See [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/), [KV pricing](https://developers.cloudflare.com/kv/platform/pricing/), and [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+### Cloudflare Worker deployment
+
+1. Sign in to Cloudflare on the intended account and run `npx wrangler login` locally.
+2. Create a Workers KV namespace with `npx wrangler kv namespace create openscope-sessions`. Put its returned ID in `wrangler.jsonc` as the `SESSION_KV` namespace ID. The committed placeholder must be replaced before production deployment.
+3. Run `npx wrangler deploy`. It will publish the static frontend and the API at a `workers.dev` URL. Until the app secret is set, the API reports that Meta authorization is unavailable.
+4. Set the app secret with `npx wrangler secret put META_APP_SECRET`. Never put it in `wrangler.jsonc`, frontend JavaScript, GitHub, or logs.
+5. In Meta, configure the Worker hostname as an app domain and website platform, and register the exact `https://<worker-host>/api/auth/callback` Facebook Login redirect. Verify the app has only the read permissions used here: `pages_show_list`, `pages_read_engagement`, and `instagram_basic`. Public connections may require Meta App Review and business verification.
+6. Check `/api/health`, `/api/provider/status`, real authorized OAuth, owner analytics, and eligible Business Discovery results. Record errors as unavailable; never substitute demo data for failed live requests.
 
 ### GitHub Pages setup
 
@@ -69,7 +78,7 @@ Static deployment hosting is free within provider limits. Custom domains are opt
 - Browser ZIP reading checks file count and declared expanded size and ignores unsafe paths; do not use this app for archives from untrusted sources.
 - No imported records are persisted by OpenScope. Closing/reloading clears in-memory data; downloads you explicitly export are saved by your browser.
 - Set `ENABLE_LOCAL_IMPORT_API=0` for any public server. Its upload endpoint has no user authentication. Browser import needs no server upload.
-- OAuth uses a short-lived state cookie and server-memory tokens; the app does not store Instagram passwords or tokens in the browser. Live lookups require a connected, authorized Professional account.
+- OAuth uses a short-lived state cookie. The Python server keeps tokens in process memory; the Worker stores them in Workers KV with a one-hour expiry. The app does not store Instagram passwords or access tokens in browser JavaScript. Live lookups require a connected, authorized Professional account.
 - Do not commit Instagram exports, access tokens, or personal data.
 
 ## Development and validation

@@ -45,3 +45,4 @@ Updated: 2026-12-12 · v0.3.0 OpenScope rebrand underway
 - Added `worker/index.js` and `wrangler.jsonc` for a free Workers deployment with KV-backed OAuth states and one-hour server-side sessions. The existing static frontend is served as assets; GitHub Pages stays intact. Worker auth/data boundaries passed three focused tests, the Python provider/import tests passed (10), and Wrangler dry-run packaged eight assets. Cloudflare deployment and real API responses remain unvalidated.
 - Meta app secret reveal requires Facebook password re-entry. Owner was asked to put the app secret in gitignored `.env`, without sharing it in chat.
 - Saved the public privacy, terms, and deletion URLs in Meta Basic settings; dashboard showed “Changes saved.”
+- Local Wrangler server returned HTTP 200 for the frontend and `/api/health`; provider status reported unconfigured and live search returned HTTP 503 as expected without a secret. The local server was stopped after the check.

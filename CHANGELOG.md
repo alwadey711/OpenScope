@@ -4,6 +4,7 @@
 - Added a Cloudflare Worker adapter for live Meta OAuth and authorized analytics with KV session storage. It has passed local tests and a deployment dry-run; public deployment is pending account access.
 - Reduced OAuth scopes to the three read permissions used by the app.
 - Configured public policy URLs in the Meta app.
+- Verified local Worker routing and documented its free deployment steps.
 - Renamed the application and repository directory to OpenScope.
 - Added and verified public privacy, terms, and data deletion pages for Meta configuration.
 - Published the source and verified the static GitHub Pages demo, archive import, report export, and RTL at `https://alwadey711.github.io/OpenScope/`. Meta configuration and live backend deployment remain in progress.
