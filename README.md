@@ -1,5 +1,7 @@
 # OpenScope
 
+**Public static demo:** https://alwadey711.github.io/OpenScope/ · **Source:** https://github.com/alwadey711/OpenScope
+
 A browser-first Instagram analytics workspace for account owners (v0.3.0). Explore a clearly fictional demo, or analyze an Instagram data export that you request and provide yourself. Archive processing happens in your browser; the app does not send the ZIP to an analytics service.
 
 > A username alone does not provide access to someone's private or complete activity history. OpenScope does not scrape profiles, bypass account controls, harvest contact details, or track other people.

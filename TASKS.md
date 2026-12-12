@@ -14,7 +14,7 @@
 - [ ] Consider durable session state if migrating the live backend to Cloudflare Workers or multiple instances.
 
 ## Blocked
-- [ ] Public GitHub publication: destination `alwadey711/OpenScope` exists and is public, but source upload and Pages deployment remain.
+- [ ] Public GitHub publication and static Pages deployment completed and verified at `https://alwadey711.github.io/OpenScope/`.
 - [ ] Live Meta verification: no Meta app credentials, approved permissions, or test account were provided.
 
 ## Current investigation

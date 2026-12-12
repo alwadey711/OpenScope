@@ -23,10 +23,14 @@ Updated: 2026-12-12 · v0.3.0 OpenScope rebrand underway
 - Meta app ID, secret, exact redirect URI, approved permissions, and an authorized Professional account are required to validate live authorization and data. No live call has been made.
 - Business Discovery does not provide universal username lookup, verification status, or third-party activity history. Personal/private accounts remain unsupported.
 - Server sessions live in process memory and last at most one hour; restarts require reconnection. This implementation targets one backend instance. Cloudflare Workers would need durable session state.
-- The owner authorized public repository creation and deployment. Existing empty public repository `alwadey711/InstaScope` was renamed to `alwadey711/OpenScope` via authenticated browser. Source has not yet been uploaded or deployed.
+- The owner authorized public repository creation and deployment. Existing empty public repository `alwadey711/InstaScope` was renamed to `alwadey711/OpenScope` via authenticated browser. Source is published at `https://github.com/alwadey711/OpenScope`; GitHub Pages is live at `https://alwadey711.github.io/OpenScope/`. The workflow run `48972072857` succeeded on retry after enabling GitHub Actions as Pages source.
 - Render Starter is currently listed at $7/month; its live deployment has not been tested. GitHub Pages/Cloudflare Pages can serve only the static mode without the backend.
 
 ## Meta dashboard finding
 
 - Authenticated browser confirms the OpenScope Meta developer app exists (app ID `3079677632369845`). Its Instagram use case uses Unified Login setup and reports that a business portfolio selection is mandatory. This has not yet been completed.
 - Existing FastAPI provider uses Facebook Login permissions; the actual app use-case configuration must be reconciled before claiming live API validation.
+
+## Public deployment check
+
+- Pages index, JavaScript, CSS, and JSZip assets returned HTTP 200. Chromium verified the deployed fictional demo, synthetic ZIP import, JSON export, and Arabic RTL. The static Pages deployment does not host the Meta OAuth backend; live Meta features remain unavailable there.

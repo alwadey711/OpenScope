@@ -2,7 +2,7 @@
 
 ## 0.3.0 — in progress
 - Renamed the application and repository directory to OpenScope.
-- Renamed the existing public GitHub repository to `alwadey711/OpenScope`. Source publication, Meta configuration, and deployment are in progress.
+- Published the source and verified the static GitHub Pages demo, archive import, report export, and RTL at `https://alwadey711.github.io/OpenScope/`. Meta configuration and live backend deployment remain in progress.
 
 ## 0.2.0 — 2026-12-12
 - Added authorized Meta Professional account connection through Facebook Login.
