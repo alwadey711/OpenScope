@@ -9,6 +9,7 @@
 - [x] Run focused synthetic provider tests and browser smoke; parse deployment YAML.
 
 ## Pending
+- [x] Verify deployed privacy, terms, and deletion URLs after successful Pages run `48973272538`.
 - [ ] Validate OAuth and Graph responses with a real Meta test app and authorized Professional account.
 - [x] Verify repository Actions and GitHub Pages deployment.
 - [ ] Deploy and verify a free live backend after Cloudflare account access and Meta app setup.
@@ -16,7 +17,8 @@
 
 ## Blocked
 - [x] Public GitHub publication and static Pages deployment completed and verified at `https://alwadey711.github.io/OpenScope/`.
-- [ ] Live Meta verification: no Meta app credentials, approved permissions, or test account were provided.
+- [ ] Live Meta verification: app exists, but its secret, redirect, approved permissions, and connected Professional account are not validated.
+- [ ] Free live backend: Cloudflare sign-in requires owner consent; paid Render deployment requires separate approval.
 
 ## Current investigation
 - [ ] Select or create the required Meta business portfolio, then inspect the Instagram API authorization configuration.
