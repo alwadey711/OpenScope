@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.3.0 — in progress
-- Added a Cloudflare Worker adapter for live Meta OAuth and authorized analytics with KV session storage. It has passed local tests and a deployment dry-run; public deployment is pending account access.
+- Deployed the Cloudflare Worker with KV session storage, Meta secret binding, and the existing frontend at `https://openscope-live.deathcountdd.workers.dev/`. Public health and provider routes work; real Graph data awaits owner consent.
 - Scoped OAuth to the Page, basic profile/media, and Business Discovery permissions used by the app.
 - Configured public policy URLs in the Meta app.
 - Enabled the four required Meta permissions and created a user-token Facebook Login for Business configuration; OAuth now uses its configuration ID.

@@ -2,7 +2,7 @@
 
 **Public static demo:** https://alwadey711.github.io/OpenScope/ · **Source:** https://github.com/alwadey711/OpenScope
 
-A browser-first Instagram analytics workspace for account owners (v0.3.0). Explore a clearly fictional demo, or analyze an Instagram data export that you request and provide yourself. Archive processing happens in your browser; the app does not send the ZIP to an analytics service.
+A browser-first Instagram analytics workspace for account owners (v0.3.0 candidate). Explore a clearly fictional demo, or analyze an Instagram data export that you request and provide yourself. Archive processing happens in your browser; the app does not send the ZIP to an analytics service.
 
 > A username alone does not provide access to someone's private or complete activity history. OpenScope does not scrape profiles, bypass account controls, harvest contact details, or track other people.
 
@@ -46,21 +46,21 @@ No Instagram login or API key is needed for demo or archive analysis. The option
 3. Start the FastAPI server and choose **Connect professional account**. Meta handles the login and returns authorization to the server. Tokens stay in server memory for at most one hour; server restarts require reconnection.
 4. **My analytics** reads the latest 25 media items returned by Meta and computes sampled interactions/engagement. Username search uses Business Discovery and returns limited public metadata for eligible Professional accounts. Verification, availability, personal-account lookup, and third-party histories remain unavailable.
 
-The flow is implemented and tested with synthetic provider responses. The Meta app exists, but live calls, account authorization, and app review remain unverified. `META_REDIRECT_URI` must match the configured server origin and be HTTPS for public deployment.
+The flow is implemented and tested with synthetic provider responses. The Meta app accepted the deployed HTTPS callback and reached the owner consent screen, but no real Graph response or App Review approval has been verified yet. `META_REDIRECT_URI` must match the configured server origin and be HTTPS for public deployment.
 
 ## Deployment
 
-The [public GitHub Pages site](https://alwadey711.github.io/OpenScope/) hosts the fictional demo and browser-side archive analysis at no server cost. GitHub Pages cannot execute OAuth or Graph API calls. The repository also contains a Cloudflare Worker (`worker/index.js`) that serves the same frontend and implements live API routes with short-lived OAuth state and session data in Workers KV. This Worker passed local tests and a Wrangler dry-run, but is **not yet publicly deployed or validated with Meta**.
+The [public GitHub Pages site](https://alwadey711.github.io/OpenScope/) hosts the fictional demo and browser-side archive analysis at no server cost. GitHub Pages cannot execute OAuth or Graph API calls. The [public Cloudflare Worker](https://openscope-live.deathcountdd.workers.dev/) serves the same frontend and implements live API routes with short-lived OAuth state and session data in Workers KV. The Worker is deployed and its health and provider routes work. **Real account authorization and Graph data remain unverified pending owner consent.**
 
 The Worker uses the free Workers and KV tiers within their limits. A paid Render blueprint remains available for the Python backend but is not required for the Worker path and has not been purchased. See [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/), [KV pricing](https://developers.cloudflare.com/kv/platform/pricing/), and [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### Cloudflare Worker deployment
 
 1. Sign in to Cloudflare on the intended account and run `npx wrangler login` locally.
-2. Create a Workers KV namespace with `npx wrangler kv namespace create openscope-sessions`. Put its returned ID in `wrangler.jsonc` as the `SESSION_KV` namespace ID. The committed placeholder must be replaced before production deployment.
+2. Create a Workers KV namespace with `npx wrangler kv namespace create openscope-sessions`. Put its returned ID in `wrangler.jsonc` as the `SESSION_KV` namespace ID. The committed ID belongs to the OpenScope deployment; use your own ID for a fork.
 3. Run `npx wrangler deploy`. It will publish the static frontend and the API at a `workers.dev` URL. Until the app secret is set, the API reports that Meta authorization is unavailable.
 4. Set the app secret with `npx wrangler secret put META_APP_SECRET`. Never put it in `wrangler.jsonc`, frontend JavaScript, GitHub, or logs.
-5. In Meta, configure the Worker hostname as an app domain and website platform, and register the exact `https://<worker-host>/api/auth/callback` Facebook Login redirect. The OpenScope Facebook Login for Business configuration ID is stored in `wrangler.jsonc` and selects `pages_show_list`, `pages_read_engagement`, `instagram_basic`, and `instagram_manage_insights` (required for Business Discovery). Public connections may require Meta App Review and business verification.
+5. In Meta, register the exact `https://<worker-host>/api/auth/callback` Facebook Login redirect and complete any required app domain/website settings. The OpenScope Facebook Login for Business configuration ID is stored in `wrangler.jsonc` and selects `pages_show_list`, `pages_read_engagement`, `instagram_basic`, and `instagram_manage_insights` (required for Business Discovery). Public connections may require Meta App Review and business verification.
 6. Check `/api/health`, `/api/provider/status`, real authorized OAuth, owner analytics, and eligible Business Discovery results. Record errors as unavailable; never substitute demo data for failed live requests.
 
 ### GitHub Pages setup
