@@ -10,11 +10,12 @@
 
 ## Pending
 - [ ] Validate OAuth and Graph responses with a real Meta test app and authorized Professional account.
-- [ ] Verify repository Actions deployment and Render deployment after destination/credentials are configured.
+- [x] Verify repository Actions and GitHub Pages deployment.
+- [ ] Deploy and verify a free live backend after Cloudflare account access and Meta app setup.
 - [ ] Consider durable session state if migrating the live backend to Cloudflare Workers or multiple instances.
 
 ## Blocked
-- [ ] Public GitHub publication and static Pages deployment completed and verified at `https://alwadey711.github.io/OpenScope/`.
+- [x] Public GitHub publication and static Pages deployment completed and verified at `https://alwadey711.github.io/OpenScope/`.
 - [ ] Live Meta verification: no Meta app credentials, approved permissions, or test account were provided.
 
 ## Current investigation

@@ -2,6 +2,7 @@
 
 ## 0.3.0 — in progress
 - Renamed the application and repository directory to OpenScope.
+- Added public privacy, terms, and data deletion pages for Meta configuration.
 - Published the source and verified the static GitHub Pages demo, archive import, report export, and RTL at `https://alwadey711.github.io/OpenScope/`. Meta configuration and live backend deployment remain in progress.
 
 ## 0.2.0 — 2026-12-12

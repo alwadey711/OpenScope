@@ -8,8 +8,8 @@ Updated: 2026-12-12 · v0.3.0 OpenScope rebrand underway
 - Username search UI now calls a Meta Business Discovery adapter. It requires a connected, authorized Instagram Professional account; eligible public Professional profiles return limited metadata. No fallback synthetic results are presented on errors.
 - Meta Facebook Login OAuth flow added with random state, matching browser cookie, server-side token exchange, short-lived in-memory session, HttpOnly cookie, and disconnect endpoint. App never receives an Instagram password.
 - Authorized owner media analytics reads the latest 25 media returned by Meta and computes sample interactions, hashtags, timeline, and an explicitly scoped engagement rate. It does not call the Instagram Insights edge or claim full history.
-- Live/imported/demo/unavailable source labels and coverage are displayed. No Meta credentials were supplied, so live requests were not exercised against Meta.
-- GitHub Pages static workflow retained. `render.yaml` prepares a paid single-instance Python backend for the complete live app with server upload disabled. No repository or site has been published.
+- Live/imported/demo/unavailable source labels and coverage are displayed. The Meta app exists, but live requests have not yet been validated.
+- GitHub Pages static workflow retained. `render.yaml` prepares a paid single-instance Python backend for the complete live app with server upload disabled. The public GitHub Pages demo is deployed; the live backend is not.
 
 ## Validation
 
@@ -34,3 +34,5 @@ Updated: 2026-12-12 · v0.3.0 OpenScope rebrand underway
 ## Public deployment check
 
 - Pages index, JavaScript, CSS, and JSZip assets returned HTTP 200. Chromium verified the deployed fictional demo, synthetic ZIP import, JSON export, and Arabic RTL. The static Pages deployment does not host the Meta OAuth backend; live Meta features remain unavailable there.
+
+- Added public privacy, terms, and data deletion pages for Meta app configuration. Cloudflare Workers was identified as a free backend option; account sign-in requires GitHub consent.
