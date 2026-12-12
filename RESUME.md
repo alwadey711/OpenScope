@@ -1,13 +1,24 @@
 # Resume OpenScope
 
-Updated 2026-12-12 after the owner requested a pause to conserve usage.
+Updated 2026-12-12 during v0.3.0. Read `AGENTS.md`, `PROJECT_STATE.md`, `TASKS.md`, `DECISIONS.md`, and `CHANGELOG.md`; check `git status --short --branch` before editing.
 
-1. Read `AGENTS.md`, `PROJECT_STATE.md`, `TASKS.md`, `DECISIONS.md`, and `CHANGELOG.md`. Check `git status --short` and `git log -1`. Local repo: `~/Projects/openscope`; public repo: `https://github.com/alwadey711/OpenScope`; deployed static site: `https://alwadey711.github.io/OpenScope/`.
-2. The public Pages site has been browser checked for the fictional demo, local ZIP import, JSON export, and Arabic RTL. On 2026-12-12, index, JavaScript, and CSS returned HTTP 200. Privacy, terms, and deletion pages were committed remotely in `b172d9d40ce17b9a52855461143259052183271f`; Pages workflow run `48973272538` succeeded; all three policy URLs returned HTTP 200 after deployment.
-3. The Meta app `OpenScope` exists with ID `3079677632369845`. It is unpublished. Dashboard basic settings: `https://developers.facebook.com/apps/3079677632369845/settings/basic/`. The Instagram use case offers Unified Login and a legacy Facebook Login route. The existing FastAPI adapter uses the latter for Business Discovery, which requires a linked Facebook Page and Instagram Professional account. Meta app secret, OAuth redirect, permission configuration, and real API responses have **not** been validated. Do not claim live functionality is deployed or tested.
-4. Next Meta steps: configure app domain, contact email, policy URLs, website platform, Facebook Login redirect, and only the needed read permissions; retrieve the app secret without printing or committing it; test OAuth with an authorized Professional account. If Meta requires owner identity verification, business portfolio consent, or an account connection that is unavailable, request owner action. App Review may be required before the public can connect.
-5. The free GitHub Pages deployment supports the demo and browser-local archive analysis, not Python endpoints. Cloudflare Workers with KV is a possible free live backend, but the browser is not signed into Cloudflare. A request for the owner's consent to authorize Cloudflare GitHub sign-in is pending. Do not grant OAuth consent without that answer. Render Starter is paid and was not purchased or deployed. The current in-memory FastAPI sessions are unsuitable for multi-instance/serverless hosting without durable storage.
-6. When access is available, adapt/deploy the backend, configure secrets only in the host, set Meta's exact HTTPS callback, test real authorized API calls, and update README/source labels. Do not invent live results. Keep local archive import, demo, charts, reports, RTL, and theme intact.
-7. Focused local checks: `python -m pytest -q tests/test_meta_provider.py tests/test_import.py`; `node --check app/static/app.js`. Publish changes to `main` and verify Pages workflow and public URLs. Local and remote Git histories currently differ but their trees matched at the last sync; prior publication used GitHub Git Data API with a branch lease. Never commit `.env`, cookies, tokens, or archives.
+## Confirmed working
 
-Working URLs: https://alwadey711.github.io/OpenScope/ and https://github.com/alwadey711/OpenScope.
+- Public repository: https://github.com/alwadey711/OpenScope
+- GitHub Pages: https://alwadey711.github.io/OpenScope/ — preserve this static deployment. Demo, browser-local owner ZIP import, JSON export, Arabic RTL, and policy pages were verified. Pages has no live API.
+- Local project: `~/Projects/openscope`. Python backend and static frontend remain available for local development.
+
+## Current milestone
+
+- `worker/index.js` and `wrangler.jsonc` implement a Cloudflare Workers live backend with KV-backed OAuth states and short-lived server-side sessions. The Worker serves `app/static` as assets. Wrangler dry-run succeeded; three focused Worker tests and ten Python provider/import tests passed. **The Worker is not deployed, and real Meta calls are not validated.** `wrangler.jsonc` still has a placeholder KV namespace ID.
+- Meta app ID `3079677632369845`, settings at https://developers.facebook.com/apps/3079677632369845/settings/basic/. Privacy, terms, and deletion URLs were saved and confirmed in the dashboard. The app is unpublished. Its Facebook Login route is supported but legacy and requires a linked Page and Instagram Professional account for the implemented Business Discovery flow.
+- Cloudflare GitHub OAuth consent was granted, but Cloudflare rejected sign-in because the account uses a different login provider. The owner was asked to sign in to Cloudflare in the existing Firefox browser. Meta asked for Facebook password re-entry to show the app secret; the owner was asked to save `META_APP_SECRET=...` in gitignored `.env`. Do not ask the owner to send passwords or secrets in chat.
+
+## Next actions
+
+1. Once Cloudflare sign-in is available, create a free Workers KV namespace, set its ID in `wrangler.jsonc`, and deploy `openscope-live` with Wrangler. Keep GitHub Pages running. Set `META_APP_SECRET` with `wrangler secret put` from local `.env` without printing it; do not commit `.env`.
+2. Record the actual Workers HTTPS URL. In Meta Basic settings, add its app domain and website platform. Configure the exact `https://.../api/auth/callback` redirect in Facebook Login for Business settings. Confirm only `pages_show_list`, `pages_read_engagement`, and `instagram_basic` are requested and permitted. Do not add publishing/message permissions.
+3. Use an authorized linked Instagram Professional test account to complete OAuth, load owner media analytics, and search an eligible public Professional profile. Record exact successes and API limitations. If Meta requires identity/business verification or the owner lacks a linked account, ask for that intervention and continue independent documentation.
+4. Verify the deployed Worker homepage, `/api/health`, provider status, demo, local ZIP import, reports, and RTL. Update README, source/coverage wording, recovery files, and screenshots if UI changes. Commit and publish, create v0.3.0 tag/release only for actually verified capabilities.
+
+Focused checks: `node --test tests/worker.test.mjs`, `python -m pytest -q tests/test_meta_provider.py tests/test_import.py`, `node --check worker/index.js`, `npx wrangler deploy --dry-run`. Previous remote publication used GitHub Git Data API with a branch lease because local/remote Git histories differ; never force-push blindly. Never commit tokens, cookies, `.env`, or account exports.

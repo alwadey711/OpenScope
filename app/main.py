@@ -180,7 +180,7 @@ def auth_start(request: Request):
     _oauth_states[state] = time.time() + 600
     from urllib.parse import urlencode
     params = {"client_id": app_id, "redirect_uri": redirect_uri, "response_type": "code", "state": state,
-              "scope": "pages_show_list,pages_read_engagement,instagram_basic,instagram_manage_insights"}
+              "scope": "pages_show_list,pages_read_engagement,instagram_basic"}
     response = RedirectResponse(f"https://www.facebook.com/{meta_provider.GRAPH_VERSION}/dialog/oauth?{urlencode(params)}")
     response.set_cookie("openscope_oauth_state", state, httponly=True,
                         secure=redirect_uri.startswith("https://"), samesite="lax", max_age=600)

@@ -1,6 +1,8 @@
 # Tasks
 
 ## Completed
+- [x] Build and dry-run a Cloudflare Worker adapter with durable short-lived sessions and focused boundary tests.
+- [x] Save public privacy, terms, and deletion URLs in Meta Basic settings.
 - [x] Preserve v0.1.0 demo, archive import, records, charts, RTL, and reports.
 - [x] Research official Meta Professional account, Business Discovery, and analytics capabilities.
 - [x] Implement username search with real provider and explicit unavailable/error states.
@@ -18,7 +20,8 @@
 ## Blocked
 - [x] Public GitHub publication and static Pages deployment completed and verified at `https://alwadey711.github.io/OpenScope/`.
 - [ ] Live Meta verification: app exists, but its secret, redirect, approved permissions, and connected Professional account are not validated.
-- [ ] Free live backend: Cloudflare sign-in requires owner consent; paid Render deployment requires separate approval.
+- [ ] Free live backend: Cloudflare account requires its original login provider; owner sign-in is pending. No paid service is authorized.
+- [ ] Meta app secret: owner Facebook password re-entry is required; store the secret in gitignored `.env` without sharing it in chat.
 
 ## Current investigation
 - [ ] Select or create the required Meta business portfolio, then inspect the Instagram API authorization configuration.

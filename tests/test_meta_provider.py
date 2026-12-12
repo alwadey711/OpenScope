@@ -55,7 +55,8 @@ def test_oauth_start_uses_state_and_configured_scopes(monkeypatch):
     assert query['client_id'] == ['synthetic-id']
     assert query['state'][0]
     assert 'openscope_oauth_state=' in response.headers['set-cookie']
-    assert 'instagram_manage_insights' in query['scope'][0]
+    assert 'instagram_basic' in query['scope'][0]
+    assert 'instagram_manage_insights' not in query['scope'][0]
     assert 'synthetic-secret' not in response.headers['location']
 
 

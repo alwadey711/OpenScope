@@ -38,3 +38,10 @@ Updated: 2026-12-12 · v0.3.0 OpenScope rebrand underway
 - Added public privacy, terms, and data deletion pages for Meta app configuration. Cloudflare Workers was identified as a free backend option; account sign-in requires GitHub consent.
 
 - Final public check: Pages workflow `48973272538` succeeded; homepage, privacy, terms, and deletion pages returned HTTP 200 on 2026-12-12. User requested pause before remaining live integration.
+
+## Current v0.3.0 work
+
+- Owner authorized Cloudflare GitHub sign-in. GitHub consent succeeded, but Cloudflare reported that the existing account uses a different login provider. Owner sign-in through that provider is pending.
+- Added `worker/index.js` and `wrangler.jsonc` for a free Workers deployment with KV-backed OAuth states and one-hour server-side sessions. The existing static frontend is served as assets; GitHub Pages stays intact. Worker auth/data boundaries passed three focused tests, the Python provider/import tests passed (10), and Wrangler dry-run packaged eight assets. Cloudflare deployment and real API responses remain unvalidated.
+- Meta app secret reveal requires Facebook password re-entry. Owner was asked to put the app secret in gitignored `.env`, without sharing it in chat.
+- Saved the public privacy, terms, and deletion URLs in Meta Basic settings; dashboard showed “Changes saved.”
