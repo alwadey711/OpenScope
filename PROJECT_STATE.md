@@ -1,0 +1,32 @@
+# Project state
+
+Updated: 2026-12-12 · v0.3.0 OpenScope rebrand underway
+
+## Implemented
+
+- Existing v0.1.0 browser-local ZIP import, fictional demo, searchable posts/comments/likes, chart, Arabic RTL, themes, and JSON/HTML reports preserved.
+- Username search UI now calls a Meta Business Discovery adapter. It requires a connected, authorized Instagram Professional account; eligible public Professional profiles return limited metadata. No fallback synthetic results are presented on errors.
+- Meta Facebook Login OAuth flow added with random state, matching browser cookie, server-side token exchange, short-lived in-memory session, HttpOnly cookie, and disconnect endpoint. App never receives an Instagram password.
+- Authorized owner media analytics reads the latest 25 media returned by Meta and computes sample interactions, hashtags, timeline, and an explicitly scoped engagement rate. It does not call the Instagram Insights edge or claim full history.
+- Live/imported/demo/unavailable source labels and coverage are displayed. No Meta credentials were supplied, so live requests were not exercised against Meta.
+- GitHub Pages static workflow retained. `render.yaml` prepares a paid single-instance Python backend for the complete live app with server upload disabled. No repository or site has been published.
+
+## Validation
+
+- Ten synthetic tests passed, covering archive import, Meta mapping, username validation, unconfigured provider, and OAuth start URL/state.
+- Python compilation, JavaScript syntax, GitHub Actions YAML, and Render YAML parsed.
+- Chromium smoke checked unconfigured search state, demo preservation, mobile viewport, and Arabic search label with no page errors.
+- Current screenshot: `screenshots/openscope.png`.
+
+## Limits and blockers
+
+- Meta app ID, secret, exact redirect URI, approved permissions, and an authorized Professional account are required to validate live authorization and data. No live call has been made.
+- Business Discovery does not provide universal username lookup, verification status, or third-party activity history. Personal/private accounts remain unsupported.
+- Server sessions live in process memory and last at most one hour; restarts require reconnection. This implementation targets one backend instance. Cloudflare Workers would need durable session state.
+- The owner authorized public repository creation and deployment. Existing empty public repository `alwadey711/InstaScope` was renamed to `alwadey711/OpenScope` via authenticated browser. Source has not yet been uploaded or deployed.
+- Render Starter is currently listed at $7/month; its live deployment has not been tested. GitHub Pages/Cloudflare Pages can serve only the static mode without the backend.
+
+## Meta dashboard finding
+
+- Authenticated browser confirms the OpenScope Meta developer app exists (app ID `3079677632369845`). Its Instagram use case uses Unified Login setup and reports that a business portfolio selection is mandatory. This has not yet been completed.
+- Existing FastAPI provider uses Facebook Login permissions; the actual app use-case configuration must be reconciled before claiming live API validation.
