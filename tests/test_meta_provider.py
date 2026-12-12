@@ -56,8 +56,20 @@ def test_oauth_start_uses_state_and_configured_scopes(monkeypatch):
     assert query['state'][0]
     assert 'openscope_oauth_state=' in response.headers['set-cookie']
     assert 'instagram_basic' in query['scope'][0]
-    assert 'instagram_manage_insights' not in query['scope'][0]
+    assert 'instagram_manage_insights' in query['scope'][0]
     assert 'synthetic-secret' not in response.headers['location']
+
+
+def test_oauth_start_uses_saved_business_login_configuration(monkeypatch):
+    from urllib.parse import parse_qs, urlparse
+    monkeypatch.setenv('META_APP_ID', 'synthetic-id')
+    monkeypatch.setenv('META_APP_SECRET', 'synthetic-secret')
+    monkeypatch.setenv('META_REDIRECT_URI', 'http://testserver/api/auth/callback')
+    monkeypatch.setenv('META_LOGIN_CONFIG_ID', 'synthetic-config')
+    response = TestClient(app).get('/api/auth/start', follow_redirects=False)
+    query = parse_qs(urlparse(response.headers['location']).query)
+    assert query['config_id'] == ['synthetic-config']
+    assert 'scope' not in query
 
 
 def test_public_mode_disables_server_archive_upload(monkeypatch):

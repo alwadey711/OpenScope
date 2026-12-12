@@ -2,8 +2,9 @@
 
 ## 0.3.0 — in progress
 - Added a Cloudflare Worker adapter for live Meta OAuth and authorized analytics with KV session storage. It has passed local tests and a deployment dry-run; public deployment is pending account access.
-- Reduced OAuth scopes to the three read permissions used by the app.
+- Scoped OAuth to the Page, basic profile/media, and Business Discovery permissions used by the app.
 - Configured public policy URLs in the Meta app.
+- Enabled the four required Meta permissions and created a user-token Facebook Login for Business configuration; OAuth now uses its configuration ID.
 - Verified local Worker routing and documented its free deployment steps.
 - Renamed the application and repository directory to OpenScope.
 - Added and verified public privacy, terms, and data deletion pages for Meta configuration.

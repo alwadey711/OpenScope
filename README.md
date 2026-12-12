@@ -60,7 +60,7 @@ The Worker uses the free Workers and KV tiers within their limits. A paid Render
 2. Create a Workers KV namespace with `npx wrangler kv namespace create openscope-sessions`. Put its returned ID in `wrangler.jsonc` as the `SESSION_KV` namespace ID. The committed placeholder must be replaced before production deployment.
 3. Run `npx wrangler deploy`. It will publish the static frontend and the API at a `workers.dev` URL. Until the app secret is set, the API reports that Meta authorization is unavailable.
 4. Set the app secret with `npx wrangler secret put META_APP_SECRET`. Never put it in `wrangler.jsonc`, frontend JavaScript, GitHub, or logs.
-5. In Meta, configure the Worker hostname as an app domain and website platform, and register the exact `https://<worker-host>/api/auth/callback` Facebook Login redirect. Verify the app has only the read permissions used here: `pages_show_list`, `pages_read_engagement`, and `instagram_basic`. Public connections may require Meta App Review and business verification.
+5. In Meta, configure the Worker hostname as an app domain and website platform, and register the exact `https://<worker-host>/api/auth/callback` Facebook Login redirect. The OpenScope Facebook Login for Business configuration ID is stored in `wrangler.jsonc` and selects `pages_show_list`, `pages_read_engagement`, `instagram_basic`, and `instagram_manage_insights` (required for Business Discovery). Public connections may require Meta App Review and business verification.
 6. Check `/api/health`, `/api/provider/status`, real authorized OAuth, owner analytics, and eligible Business Discovery results. Record errors as unavailable; never substitute demo data for failed live requests.
 
 ### GitHub Pages setup

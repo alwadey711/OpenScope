@@ -1,7 +1,7 @@
 // Official Meta Graph API adapter for Cloudflare Workers. Secrets stay in Worker bindings.
 const GRAPH = 'https://graph.facebook.com/v27.0';
 const LOGIN = 'https://www.facebook.com/v27.0/dialog/oauth';
-const SCOPE = 'pages_show_list,pages_read_engagement,instagram_basic';
+const SCOPE = 'pages_show_list,pages_read_engagement,instagram_basic,instagram_manage_insights';
 const encoder = new TextEncoder();
 const attempts = new Map();
 
@@ -104,7 +104,9 @@ async function api(request, env) {
     const redirect = `${url.origin}/api/auth/callback`;
     const auth = new URL(LOGIN);
     for (const [k,v] of Object.entries({client_id: env.META_APP_ID, redirect_uri: redirect,
-        response_type: 'code', state, scope: SCOPE})) auth.searchParams.set(k,v);
+        response_type: 'code', state})) auth.searchParams.set(k,v);
+    if (env.META_LOGIN_CONFIG_ID) auth.searchParams.set('config_id', env.META_LOGIN_CONFIG_ID);
+    else auth.searchParams.set('scope', SCOPE);
     return new Response(null, {status:302, headers: {Location: auth.toString(), 'Set-Cookie': cookieHeader('openscope_oauth_state', state, 600), 'Cache-Control':'no-store'}});
   }
   if (path === '/api/auth/callback' && request.method === 'GET') {

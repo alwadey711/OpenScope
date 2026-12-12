@@ -3,6 +3,7 @@
 ## Completed
 - [x] Build and dry-run a Cloudflare Worker adapter with durable short-lived sessions and focused boundary tests.
 - [x] Save public privacy, terms, and deletion URLs in Meta Basic settings.
+- [x] Add the four required Meta permissions and create a user-token Facebook Login for Business configuration for them.
 - [x] Preserve v0.1.0 demo, archive import, records, charts, RTL, and reports.
 - [x] Research official Meta Professional account, Business Discovery, and analytics capabilities.
 - [x] Implement username search with real provider and explicit unavailable/error states.
@@ -12,7 +13,7 @@
 
 ## Pending
 - [x] Verify deployed privacy, terms, and deletion URLs after successful Pages run `48973272538`.
-- [ ] Validate OAuth and Graph responses with a real Meta test app and authorized Professional account.
+- [ ] Validate OAuth and Graph responses with an authorized linked Professional account; current permission access is limited to app roles.
 - [x] Verify repository Actions and GitHub Pages deployment.
 - [ ] Deploy and verify a free live backend after Cloudflare account access and Meta app setup.
 - [ ] Consider durable session state if migrating the live backend to Cloudflare Workers or multiple instances.

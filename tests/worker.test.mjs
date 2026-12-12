@@ -5,7 +5,7 @@ import worker from '../worker/index.js';
 function fixture() {
   const values = new Map();
   const env = {
-    META_APP_ID: '123', META_APP_SECRET: 'test-secret',
+    META_APP_ID: '123', META_APP_SECRET: 'test-secret', META_LOGIN_CONFIG_ID: '456',
     SESSION_KV: {
       get: async key => values.get(key) ?? null,
       put: async (key, value) => { values.set(key, value); },
@@ -16,14 +16,15 @@ function fixture() {
   return {env, values};
 }
 
-test('OAuth start uses a one-time browser state and only read scopes', async () => {
+test('OAuth start uses a one-time browser state and saved business configuration', async () => {
   const {env, values} = fixture();
   const response = await worker.fetch(new Request('https://example.workers.dev/api/auth/start'), env);
   assert.equal(response.status, 302);
   const auth = new URL(response.headers.get('location'));
   assert.equal(auth.searchParams.get('client_id'), '123');
   assert.equal(auth.searchParams.get('redirect_uri'), 'https://example.workers.dev/api/auth/callback');
-  assert.equal(auth.searchParams.get('scope'), 'pages_show_list,pages_read_engagement,instagram_basic');
+  assert.equal(auth.searchParams.get('config_id'), '456');
+  assert.equal(auth.searchParams.has('scope'), false);
   assert.equal(auth.searchParams.has('client_secret'), false);
   assert.match(response.headers.get('set-cookie'), /HttpOnly; Secure; SameSite=Lax/);
   assert.equal(values.size, 1);
